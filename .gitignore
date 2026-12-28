@@ -1,0 +1,6 @@
+.env
+.env.*
+!.env.example
+!.env.sample
+*.log
+error_trace.txt
