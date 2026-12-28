@@ -49,12 +49,12 @@ function matchSymptomsFromSpeech(text) {
 
 const Assessment = ({ onComplete, onBack }) => {
     const [step, setStep] = useState(0);
-    const [data, setData] = useState({
-        age: '', gender: '', patientId: 'P-' + Math.floor(1000 + Math.random() * 9000),
+    const [data, setData] = useState(() => ({
+        age: '', gender: '', patientId: 'P-' + Array.from(crypto.getRandomValues(new Uint8Array(12)), byte => byte.toString(16).padStart(2, '0')).join(''),
         symptoms: [], symptomDetails: '',
         heartRate: '', bp: '', temperature: '', spo2: '', height: '', weight: '', bmi: '',
         history: [], allergies: '', medications: ''
-    });
+    }));
     const [loading, setLoading] = useState(false);
     const [search, setSearch] = useState('');
     const [voiceMatched, setVoiceMatched] = useState([]);

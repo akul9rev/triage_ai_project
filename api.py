@@ -1,6 +1,5 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import traceback
 
 from risk_engine import predict_risk
 from fastapi.middleware.cors import CORSMiddleware
@@ -35,8 +34,5 @@ def predict(patient: Patient):
         result = predict_risk(data)
         return result
 
-    except Exception as e:
-        return {
-            "error": str(e),
-            "trace": traceback.format_exc()
-        }
+    except Exception:
+        raise HTTPException(status_code=500, detail="Prediction unavailable.") from None
